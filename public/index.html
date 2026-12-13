@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ballu-Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <div class="brand-badge">AI Study Studio</div>
+      <h1>Ballu-Quiz</h1>
+      <p class="subtitle">Turn any study notes into an interactive 30-question quiz in seconds.</p>
+    </header>
+
+    <section class="input-section">
+      <div class="input-header">
+        <label for="notes-input" class="input-label">Your Study Notes</label>
+        <span id="notes-meta" class="notes-meta">0 words</span>
+      </div>
+      <textarea
+        id="notes-input"
+        rows="8"
+        placeholder="Paste your lecture notes, textbook summary, or key points here..."
+      ></textarea>
+      <div class="actions">
+        <button id="clear-btn" class="btn btn-ghost" type="button" hidden>Clear</button>
+        <button id="generate-btn" class="btn btn-primary" type="button">
+          <span id="btn-spinner" class="spinner" hidden aria-hidden="true"></span>
+          <span id="btn-label" class="btn-label">Generate Quiz</span>
+        </button>
+      </div>
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <section id="quiz-toolbar" class="quiz-toolbar" hidden>
+      <div class="progress-top">
+        <span id="progress-text">Answered 0 of 30</span>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section id="score-banner" class="score-banner" hidden aria-live="polite">
+      <div class="score-main">
+        <div id="score-ring" class="score-ring">0%</div>
+        <div class="score-details">
+          <span id="score-title" class="score-title">Quiz Complete</span>
+          <strong id="score-value" class="score-value">0 / 30 correct</strong>
+          <span id="score-breakdown" class="score-breakdown"></span>
+        </div>
+      </div>
+      <div class="score-actions">
+        <button id="retake-btn" class="btn btn-secondary" type="button">Retake Quiz</button>
+      </div>
+    </section>
+
+    <section id="quiz-section" class="quiz-section" aria-live="polite"></section>
+
+    <div id="submit-bar" class="submit-bar" hidden>
+      <button id="submit-btn" class="btn btn-primary btn-large" type="button">Submit Quiz</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
